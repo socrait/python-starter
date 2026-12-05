@@ -18,7 +18,7 @@ repos:
         args: [--strict]
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.39.0
+    rev: 0.40.0
     hooks:
       - id: check-github-workflows
       - id: check-gitlab-ci
@@ -31,7 +31,7 @@ repos:
         args: [--schemafile, https://raw.githubusercontent.com/ast-grep/ast-grep/0.51.0/schemas/rule.json]
 
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.31.1
+    rev: v1.33.1
     hooks:
       - id: zizmor
 
