@@ -70,7 +70,7 @@ test:
       - PYTHON_VERSION: ["3.14", "3.15"]
   # begin: postgres-only
   services:
-    - name: postgres:18@sha256:edb0c08dc33befd0262ab3b5cf1c4f3f8cfd8b09e88c05b45adee29d6761ddb6
+    - name: postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
       alias: postgres
   variables:
     POSTGRES_USER: app
@@ -104,7 +104,7 @@ scan-image:
   stage: build
   needs: [build-image]
   image:
-    name: aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c
+    name: aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
     entrypoint: [""]
   script:
     - trivy image --input image.tar --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1
