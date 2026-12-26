@@ -70,7 +70,7 @@ test:
       - PYTHON_VERSION: ["3.14", "3.15"]
   # begin: postgres-only
   services:
-    - name: postgres:18@sha256:edb0c08dc33befd0262ab3b5cf1c4f3f8cfd8b09e88c05b45adee29d6761ddb6
+    - name: postgres:18@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
       alias: postgres
   variables:
     POSTGRES_USER: app
@@ -89,8 +89,8 @@ test:
 
 build-image:
   stage: build
-  image: docker:29@sha256:9e79b879b177fbd72c34376a3dd3d91747da5db49e1f560f76aea59561471977
-  services: [docker:29-dind@sha256:9e79b879b177fbd72c34376a3dd3d91747da5db49e1f560f76aea59561471977]
+  image: docker:29@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c
+  services: [docker:29-dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c]
   variables:
     DOCKER_TLS_CERTDIR: /certs
   script:
@@ -104,7 +104,7 @@ scan-image:
   stage: build
   needs: [build-image]
   image:
-    name: aquasec/trivy:0.76.1@sha256:790fd66d1697395d8693d1acaa1ea702406a20f109b6fc7bac8db623eca6c06c
+    name: aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
     entrypoint: [""]
   script:
     - trivy image --input image.tar --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1
